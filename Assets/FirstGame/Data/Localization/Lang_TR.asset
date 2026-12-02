@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d37f6957638bed4db85e6f33e034e8d, type: 3}
+  m_Name: Lang_TR
+  m_EditorClassIdentifier: 
+  LanguageCode: tr
+  Entries:
+  - Key: ui_sell_button
+    Value: "HEPS\u0130N\u0130 SAT"
+  - Key: AreaChopAbility
+    Value: "Yarma Vuru\u015Fu"
+  - Key: AreaChopDescription
+    Value: "Karakterin etraf\u0131ndaki d\xFC\u015Fmanlara ve kaynaklara vurur"
+  - Key: ChainHitAbility
+    Value: "Zincir Vuru\u015Fu"
+  - Key: ChainHitDescription
+    Value: "Sald\u0131r\u0131 yak\u0131ndaki hedeflere s\u0131\xE7rar"
+  - Key: RageAbility
+    Value: "\xD6fke"
+  - Key: RageDescription
+    Value: "Sald\u0131r\u0131 h\u0131z\u0131n\u0131 ge\xE7ici olarak art\u0131r\u0131r"
+  - Key: RegenerationAbility
+    Value: Yenilenme
+  - Key: RegenerationDescription
+    Value: "Sa\u011Fl\u0131\u011F\u0131 kademeli olarak yeniler"
+  - Key: ShieldAbility
+    Value: Kalkan
+  - Key: ShieldDescription
+    Value: "Gelen hasar\u0131 engeller"
+  - Key: SpeedBoostAbility
+    Value: "H\u0131z Art\u0131\u015F\u0131"
+  - Key: SpeedBoostDescription
+    Value: "Hareket h\u0131z\u0131n\u0131 ge\xE7ici olarak art\u0131r\u0131r"
+  - Key: ui_continue_button
+    Value: Devam Et
+  - Key: ui_restart_button
+    Value: "Yeniden Ba\u015Flat"
+  - Key: ui_title_base
+    Value: "\xDCs"
+  - Key: ui_upgrade_title
+    Value: "Y\xFCkselt"
+  - Key: ui_lvl
+    Value: SVY
+  - Key: ui_upgradeAbility_text
+    Value: "Y\xFCkselt"
+  - Key: tut_step_1
+    Value: "Joystick veya WASD ile hareket et\r"
+  - Key: tut_step_2
+    Value: "A\u011Fac\u0131 kesmek i\xE7in yan\u0131na yakla\u015F\r"
+  - Key: tut_step_3
+    Value: "Gece \xE7\xF6kmeden \xFCsse ula\u015F!"
+  - Key: tut_step_4
+    Value: "\xDCsse gir ve bir yetene\u011Fi y\xFCkselt"
+  - Key: PauseTitle
+    Value: Ayarlar
+  - Key: SettingsExitButton
+    Value: "Kapal\u0131"
+  - Key: VolumeTitle
+    Value: Ses
+  - Key: ui_upgradeAbility_text
+    Value: "Geli\u015Ftirmek"

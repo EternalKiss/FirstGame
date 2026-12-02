@@ -1,3 +1,4 @@
+using FirstGame.Base;
 using FirstGame.Environment.Ground;
 using FirstGame.Loot;
 using FirstGame.ObjectPool;
@@ -9,9 +10,9 @@ using FirstGame.Players.Level;
 using FirstGame.PlayerUI;
 using FirstGame.Sound;
 using FirstGame.Spawner;
-using FirstGame.Base;
 using System.Threading.Tasks;
 using UnityEngine;
+using YG;
 
 namespace FirstGame.LevelManager
 {
@@ -40,6 +41,7 @@ namespace FirstGame.LevelManager
 
         private async void Start()
         {
+            YG2.SetFullscreen(true);
             await LoadLevelAsync();
         }
 

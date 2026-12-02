@@ -36,7 +36,6 @@ namespace FirstGame.PlayerUI
 
         public void Initialize(Inventory inventory)
         {
-            Debug.Log("[SellScreen] Initialize, inventory = " + (inventory != null));
             _inventory = inventory;
 
             if (_inventory != null)
@@ -60,16 +59,12 @@ namespace FirstGame.PlayerUI
 
         private void HandleSell()
         {
-            Debug.Log("[SellScreen] HandleSell, inventory = " + (_inventory != null));
-
             if (_inventory == null) return;
 
             int stoneCount = _inventory.RemoveAllStone();
             int treeCount = _inventory.RemoveAllTree();
-            Debug.Log("[SellScreen] stone = " + stoneCount + ", tree = " + treeCount);
 
             int goldEarned = stoneCount * _stoneGoldValue + treeCount * _treeGoldValue;
-            Debug.Log("[SellScreen] goldEarned = " + goldEarned);
 
             if (goldEarned > 0)
             {

@@ -1,5 +1,11 @@
 {
     "isTutorialCompleted": 1,
+    "stringKeys": [],
+    "stringValues": [],
+    "floatKeys": [],
+    "floatValues": [],
+    "intKeys": [],
+    "intValues": [],
     "intExample": 5,
     "strExample": "Hello!",
     "boolExample": [
@@ -8,5 +14,5 @@
         false,
         false
     ],
-    "idSave": 10
+    "idSave": 2
 }

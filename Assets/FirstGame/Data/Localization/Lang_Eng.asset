@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d37f6957638bed4db85e6f33e034e8d, type: 3}
+  m_Name: Lang_Eng
+  m_EditorClassIdentifier: 
+  LanguageCode: en
+  Entries:
+  - Key: ui_sell_button
+    Value: SELL ALL
+  - Key: ChainHitAbility
+    Value: Chain Hit
+  - Key: ChainHitDescription
+    Value: Attack bounces to nearby targets
+  - Key: AreaChopAbility
+    Value: Cleaving Strike
+  - Key: AreaChopDescription
+    Value: Hits enemies around the character
+  - Key: RageAbility
+    Value: Rage
+  - Key: RageDescription
+    Value: Temporarily increases attack speed
+  - Key: RegenerationAbility
+    Value: Regeneration
+  - Key: RegenerationDescription
+    Value: Gradually restores health
+  - Key: ShieldAbility
+    Value: Shield
+  - Key: ShieldDescription
+    Value: Blocks incoming damage
+  - Key: SpeedBoostAbility
+    Value: Speed Boost
+  - Key: SpeedBoostDescription
+    Value: Temporarily increases movement speed
+  - Key: ui_continue_button
+    Value: 'Continue '
+  - Key: ui_restart_button
+    Value: Restart game
+  - Key: ui_base_title
+    Value: Base
+  - Key: ui_upgrade_title
+    Value: Upgrade
+  - Key: ui_upgrade_title
+    Value: Upgrade
+  - Key: ui_lvl
+    Value: LVL
+  - Key: ui_upgradeAbility_text
+    Value: Upgrade
+  - Key: tut_step_1
+    Value: Move using the joystick or WASD
+  - Key: tut_step_2
+    Value: Approach the tree to chop it
+  - Key: tut_step_3
+    Value: Reach the base before nightfall!
+  - Key: tut_step_4
+    Value: Enter the base and upgrade an ability
+  - Key: PauseTitle
+    Value: Settings
+  - Key: SettingsExitButton
+    Value: Close
+  - Key: ui_upgradeAbility_text
+    Value: Upgrade
+  - Key: VolumeTitle
+    Value: Volume

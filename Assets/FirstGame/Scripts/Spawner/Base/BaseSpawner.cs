@@ -48,13 +48,11 @@ namespace FirstGame.Spawner
 
         private void HandlePlayerEntered()
         {
-            Debug.Log("[BaseSpawner] Игрок ВОШЕЛ на базу!");
             PlayerEnteredBase?.Invoke();
         }
 
         private void HandlePlayerExited(Vector3 playerPosition)
         {
-            Debug.Log("[BaseSpawner] Игрок ВЫШЕЛ с базы!");
             PlayerLeftBase?.Invoke();
         }
     }

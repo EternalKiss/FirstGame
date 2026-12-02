@@ -19,17 +19,34 @@ namespace FirstGame.PlayerUI
 
         private void Awake()
         {
-            if(_upgradeButton != null)
+            if (_upgradeButton != null)
             {
                 _upgradeButton.onClick.AddListener(HandleClick);
             }
         }
 
+        private void OnEnable()
+        {
+            if (LocalizationManager.Instance != null)
+            {
+                LocalizationManager.Instance.OnLanguageChanged += UpdateNameText;
+                UpdateNameText();
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (LocalizationManager.Instance != null)
+            {
+                LocalizationManager.Instance.OnLanguageChanged -= UpdateNameText;
+            }
+        }
+
         private void OnDestroy()
         {
-            if( _upgradeButton != null )
+            if (_upgradeButton != null)
             {
-                _upgradeButton.onClick.RemoveAllListeners();
+                _upgradeButton.onClick.RemoveListener(HandleClick);
             }
         }
 
@@ -39,10 +56,7 @@ namespace FirstGame.PlayerUI
             _cost = cost;
             _onUpgrade = onUpgrade;
 
-            if (_nameText != null)
-            {
-                _nameText.text = ability.DisplayName;
-            }
+            UpdateNameText();
 
             if (_levelText != null)
             {
@@ -64,6 +78,24 @@ namespace FirstGame.PlayerUI
             if (_upgradeButton != null)
             {
                 _upgradeButton.interactable = ability.IsMaxLevel == false;
+            }
+        }
+
+        private void UpdateNameText()
+        {
+            if (_nameText == null || _ability == null) return;
+
+            if (LocalizationManager.Instance != null && _ability.Data != null)
+            {
+                _nameText.text = LocalizationManager.Instance.GetText(_ability.Data.NameKey);
+            }
+            else if (_ability.Data != null)
+            {
+                _nameText.text = _ability.Data.NameKey;
+            }
+            else
+            {
+                _nameText.text = _ability.name;
             }
         }
 

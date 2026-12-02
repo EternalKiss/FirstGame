@@ -79,20 +79,17 @@ namespace FirstGame.PlayerUI
 
             for (int index = 0; index < cards.Count; index++)
             {
-                AbilityCardView view = Instantiate(_cardPrefab, _cardsContainer);
                 AbilityCardData cardData = cards[index];
+                AbilityCardView view = Instantiate(_cardPrefab, _cardsContainer);
 
                 AbilityBase ability = cardData.Ability;
-                string displayName = ability.DisplayName;
-                string description = ability.Description;
-                Sprite icon = ability.Icon;
+                AbilityData data = ability.Data;
 
-                if (icon == null)
-                {
-                    icon = _database.DefaultIcon;
-                }
+                string nameKey = data != null ? data.NameKey : "unknown_name";
+                string descKey = data != null ? data.DescriptionKey : "unknown_desc";
+                Sprite icon = data != null ? data.Icon : _database.DefaultIcon;
 
-                view.Setup(ability, displayName, description, icon, HandleCardSelected);
+                view.Setup(ability, nameKey, descKey, icon, HandleCardSelected);
                 _spawnedCards.Add(view);
             }
         }

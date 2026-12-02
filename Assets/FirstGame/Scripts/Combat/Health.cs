@@ -53,8 +53,6 @@ namespace FirstGame.Combat
             {
                 Died?.Invoke();
             }
-
-            Debug.Log(_currentHealth);
         }
 
         public void Heal(float amount)

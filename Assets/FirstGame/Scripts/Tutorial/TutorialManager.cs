@@ -30,23 +30,31 @@ namespace FirstGame.GameTutorial
             }
         }
 
-        private void OnDestroy()
+        private void OnEnable()
         {
-            if (Instance == this)
+            if (LocalizationManager.Instance != null)
             {
-                Instance = null;
+                LocalizationManager.Instance.OnLanguageChanged += UpdateText;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (LocalizationManager.Instance != null)
+            {
+                LocalizationManager.Instance.OnLanguageChanged -= UpdateText;
             }
         }
 
         private void Start()
         {
-            // ВРЕМЕННО ДЛЯ ТЕСТА: принудительно сбрасываем сохранение
             YG2.saves.isTutorialCompleted = 0;
-            // -----------------------------
+
+            Time.timeScale = 1f;
 
             if (YG2.saves.isTutorialCompleted == 1)
             {
-                _tutorialRoot.SetActive(false);
+                if (_tutorialRoot != null) _tutorialRoot.SetActive(false);
                 return;
             }
 
@@ -55,12 +63,7 @@ namespace FirstGame.GameTutorial
 
         private void StartTutorial()
         {
-            Debug.Log("=== TUTORIAL FORCED TO START ===");
             _isTutorialActive = true;
-
-            if (_tutorialRoot == null) Debug.LogError("TutorialRoot is NULL!");
-            if (_darkOverlay == null) Debug.LogError("DarkOverlay is NULL!");
-            if (_tutorialText == null) Debug.LogError("TutorialText is NULL!");
 
             if (_tutorialRoot != null) _tutorialRoot.SetActive(true);
             if (_darkOverlay != null) _darkOverlay.gameObject.SetActive(true);
@@ -73,25 +76,29 @@ namespace FirstGame.GameTutorial
         {
             _step = stepIndex;
 
-            if (_tutorialText == null) return;
+            if (_handPointer != null)
+            {
+                _handPointer.gameObject.SetActive(_step == 1);
+            }
+
+            UpdateText();
+        }
+        private void UpdateText()
+        {
+            if (_tutorialText == null || LocalizationManager.Instance == null) return;
+
+            string key = "";
 
             switch (_step)
             {
-                case 1:
-                    _tutorialText.text = "Двигайся с помощью джойстика";
-                    if (_handPointer != null) _handPointer.gameObject.SetActive(true);
-                    break;
-                case 2:
-                    _tutorialText.text = "Подойди к дереву, чтобы рубить его";
-                    if (_handPointer != null) _handPointer.gameObject.SetActive(false);
-                    break;
-                case 3:
-                    _tutorialText.text = "Успей добежать до базы до наступления ночи!";
-                    break;
-                case 4:
-                    _tutorialText.text = "Зайди на базу и улучши способность";
-                    break;
+                case 1: key = "tut_step_1"; break;
+                case 2: key = "tut_step_2"; break;
+                case 3: key = "tut_step_3"; break;
+                case 4: key = "tut_step_4"; break;
+                default: _tutorialText.text = ""; return;
             }
+
+            _tutorialText.text = LocalizationManager.Instance.GetText(key);
         }
 
         public void OnPlayerMoved()

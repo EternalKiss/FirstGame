@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 744464727493748026}
   - component: {fileID: 6779949699103554772}
   - component: {fileID: 5627466786138525877}
+  - component: {fileID: 2809108613747904729}
   m_Layer: 0
   m_Name: Upgrade
   m_TagString: Untagged
@@ -134,6 +135,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2809108613747904729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 855531445571287459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeef87408d3710f44ab15497afd20e1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Key: ui_upgradeAbility_text
 --- !u!1 &3116857619133978651
 GameObject:
   m_ObjectHideFlags: 0

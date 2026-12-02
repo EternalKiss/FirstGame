@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca1eefde25e680f45a79695cac0f38ff, type: 3}
   m_Name: Shield
   m_EditorClassIdentifier: 
-  _displayName: "\u0429\u0438\u0442"
-  _description: "\u041D\u0430 2 \u0441\u0435\u043A\u0443\u043D\u0434\u044B \u0437\u0430\u0449\u0438\u0449\u0430\u0435\u0442
-    \u043E\u0442 \u043B\u044E\u0431\u043E\u0433\u043E \u0443\u0440\u043E\u043D\u0430"
+  _nameKey: ShieldAbility
+  _descriptionKey: ShieldDescription
   _icon: {fileID: 21300000, guid: bb162d4c9968b8849bc68c8cd63d0f59, type: 3}

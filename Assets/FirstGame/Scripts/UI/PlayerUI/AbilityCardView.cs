@@ -15,12 +15,30 @@ namespace FirstGame.PlayerUI
 
         private AbilityBase _ability;
         private Action<AbilityBase> _onSelected;
+        private string _currentNameKey;
+        private string _currentDescKey;
 
         private void Awake()
         {
             if (_selectButton != null)
             {
                 _selectButton.onClick.AddListener(HandleClick);
+            }
+        }
+
+        private void OnEnable()
+        {
+            if (LocalizationManager.Instance != null)
+            {
+                LocalizationManager.Instance.OnLanguageChanged += UpdateLocalizationTexts;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (LocalizationManager.Instance != null)
+            {
+                LocalizationManager.Instance.OnLanguageChanged -= UpdateLocalizationTexts;
             }
         }
 
@@ -32,24 +50,33 @@ namespace FirstGame.PlayerUI
             }
         }
 
-        public void Setup(AbilityBase ability, string displayName, string description, Sprite icon, Action<AbilityBase> onSelected)
+        public void Setup(AbilityBase ability, string nameKey, string descKey, Sprite icon, Action<AbilityBase> onSelected)
         {
             _ability = ability;
             _onSelected = onSelected;
+            _currentNameKey = nameKey;
+            _currentDescKey = descKey;
 
             if (_icon != null && icon != null)
             {
                 _icon.sprite = icon;
             }
 
+            UpdateLocalizationTexts();
+        }
+
+        private void UpdateLocalizationTexts()
+        {
+            if (LocalizationManager.Instance == null) return;
+
             if (_nameText != null)
             {
-                _nameText.text = displayName;
+                _nameText.text = LocalizationManager.Instance.GetText(_currentNameKey);
             }
 
             if (_descriptionText != null)
             {
-                _descriptionText.text = description;
+                _descriptionText.text = LocalizationManager.Instance.GetText(_currentDescKey);
             }
         }
 
